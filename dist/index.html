@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIA | AI for science and engineering by ResEt AI</title>
+  <meta name="description" content="SIA helps scientists and engineers simulate processes, compare designs and choose what to test next. Explore worked examples, try the engineering labs and discuss your project with ResEt AI.">
+  <meta name="theme-color" content="#00291f">
+  <link rel="icon" type="image/svg+xml" href="assets/atom.svg">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="field.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M1.7 1.7Q12 10 22.3 1.7Q14 12 22.3 22.3Q12 14 1.7 22.3Q10 12 1.7 1.7Z"/></symbol>
+    <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 4.5 15 10 6 15.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 20 20"><path stroke="currentColor" stroke-linecap="round" stroke-width="2.8" d="M7 5v10m6-10v10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="1.7" d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h16"/><path d="M12 4v16"/></g></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3m-4.5 4v3"/></g></symbol>
+    <symbol id="knot" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.45"><ellipse cx="14" cy="14" rx="5.6" ry="12.2" transform="rotate(45 14 14)"/><ellipse cx="14" cy="14" rx="5.6" ry="12.2" transform="rotate(-45 14 14)"/><circle cx="14" cy="14" r="1.4" fill="currentColor"/></g></symbol>
+    <symbol id="helix" viewBox="0 0 28 28"><g transform="rotate(39 14 14)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M7.5 2c0 12 13 12 13 24M20.5 2c0 12-13 12-13 24M8 4h12M9.7 8h8.6M8 24h12M9.7 20h8.6"/></g></symbol>
+    <symbol id="wave" viewBox="0 0 28 28"><g stroke="currentColor" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M2 10Q8 3 14 9T26 8M2 15Q8 8 14 14T26 13M2 20Q8 13 14 19T26 18"/></g></symbol>
+  </svg>
+  <header id="header">
+    <div class="frame nav-wrap">
+      <a class="brand" href="#main" aria-label="ResEt AI home"><img src="assets/reset.svg" alt="ResEt AI" width="163" height="45"></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#platform">Platform</a>
+        <a href="#use-cases">Applications</a>
+        <a href="#labs">Labs</a>
+        <a href="https://reset-ai.com/sciencebench/">ScienceBench</a>
+        <a href="https://reset-ai.com/research/">Research</a>
+        <a href="https://reset-ai.com/insights/">Insights</a>
+      </nav>
+      <div class="nav-end">
+        <a class="btn nav-contact" href="https://reset-ai.com/contact/" data-contact>Get in touch</a>
+        <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="platform" aria-labelledby="title">
+      <div class="art" aria-hidden="true">
+        <div class="aura"></div>
+        <svg viewBox="0 0 1000 800" class="orbits">
+          <defs><radialGradient id="light"><stop offset=".06" stop-color="#fbffcb"/><stop offset=".21" stop-color="#daff62"/><stop offset=".35" stop-color="#ddff6c" stop-opacity=".32"/><stop offset="1" stop-color="#dfff68" stop-opacity="0"/></radialGradient></defs>
+          <g fill="none" stroke="#ccffb4" stroke-width=".8">
+            <ellipse opacity=".34" cx="500" cy="404" rx="475" ry="176" transform="rotate(-24 500 404)"/>
+            <ellipse opacity=".25" cx="500" cy="400" rx="435" ry="226" transform="rotate(36 500 400)" stroke-dasharray="2 6"/>
+            <ellipse opacity=".21" cx="500" cy="400" rx="367" ry="301" transform="rotate(-44 500 400)"/>
+          </g>
+          <g id="sparkles" fill="url(#light)"></g>
+        </svg>
+        <canvas id="field"></canvas>
+        <div class="poster" hidden></div>
+        <noscript><img class="poster" src="assets/sculpture.webp" alt=""></noscript>
+      </div>
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow intro"><span class="sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>SIA <b></b> Scientific Brain</p>
+          <h1 id="title">Autonomous AI<br>for science &amp;<br><em>engineering.</em></h1>
+          <p class="summary">SIA helps R&amp;D teams simulate processes, compare designs and decide which experiment to run next.</p>
+          <div class="actions">
+            <a href="https://reset-ai.com/contact/" class="btn primary" data-contact>Discuss your project</a>
+            <a class="btn outline" href="https://reset-ai.com/insights/from-question-to-engineering-answer/" data-walk><svg><use href="#play"/></svg>See how it works</a>
+          </div>
+        </div>
+        <div class="hero-base">
+          <a href="#use-cases" class="scroll"><span class="mouse"></span>Scroll to explore</a>
+          <div class="art-tools" aria-label="Animation controls" role="group">
+            <div class="switcher" role="group" aria-label="Particle shapes">
+              <button class="form-choice" aria-pressed="true" aria-label="Orbital knot" title="Orbital knot"><svg><use href="#knot"/></svg></button>
+              <button class="form-choice" aria-pressed="false" aria-label="Double helix" title="Double helix"><svg><use href="#helix"/></svg></button>
+              <button class="form-choice" aria-pressed="false" aria-label="Flow field" title="Flow field"><svg><use href="#wave"/></svg></button>
+            </div>
+            <button id="motion" aria-label="Pause animation"><svg class="pause-icon"><use href="#pause"/></svg><svg class="play-icon"><use href="#play"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="use-cases" class="section light">
+      <div class="frame">
+        <p class="eyebrow"><svg><use href="#spark"/></svg>Applications</p>
+        <div class="split-title">
+          <h2 id="apps-heading">What are you trying to solve?</h2>
+          <p>Choose a problem and move the slider to see what changes.</p>
+        </div>
+        <div class="explorer reveal">
+          <div class="app-choices" role="group" aria-labelledby="apps-heading">
+            <button type="button" data-product="thermal" aria-pressed="true" aria-controls="app-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13.6V5a3 3 0 1 0-6 0v8.6a5 5 0 1 0 6 0ZM7 9v8m9-13h5m-5 5h3m-3 5h5"/><circle cx="7" cy="17" r="1.2"/></svg>Cooling
+            </button>
+            <button type="button" data-product="vessel" aria-pressed="false" aria-controls="app-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M7.5 14c3-2 6 2 9 0"/></svg>Reactors
+            </button>
+            <button type="button" data-product="flow" aria-pressed="false" aria-controls="app-panel">
+              <svg aria-hidden="true" viewBox="0 0 28 28"><use href="#wave"/></svg>Liquid flow
+            </button>
+            <button type="button" data-product="thermal" aria-pressed="false" aria-controls="app-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 7a6 6 0 0 0 0 10m8-10a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16"/></svg>Sensors
+            </button>
+            <button type="button" data-product="lab" aria-pressed="false" aria-controls="app-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v16h18M7 12v5m4-11v11m4-7v7m4-14v14"/></svg>Batches
+            </button>
+            <button type="button" data-product="lab" aria-pressed="false" aria-controls="app-panel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20 21 5M3 15l17-13M5 22l16-12" stroke-dasharray="1 4"/><circle cx="7" cy="17" r="2"/><circle cx="14" cy="11" r="2"/><circle cx="20" cy="6" r="2"/></svg>Experiments
+            </button>
+          </div>
+          <div id="app-panel" class="applications">
+            <div class="case-view">
+              <div class="case-top">
+                <div class="readout">
+                  <div id="metric-label">Outlet temperature</div>
+                  <strong id="metric">72°C</strong>
+                  <span id="metric-note">7°C above target</span>
+                </div>
+                <div class="device" aria-hidden="true">
+                  <div class="scope-ring"></div>
+                  <img src="assets/thermal.webp" id="product" alt="" loading="lazy">
+                  <div class="trace"></div>
+                </div>
+              </div>
+              <div class="plot" id="plot" aria-hidden="true">
+                <svg id="trend" viewBox="0 0 480 130" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="under-line" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dfff68" stop-opacity=".32"/><stop offset="1" stop-color="#92fb94" stop-opacity="0"/></linearGradient>
+                  </defs>
+                  <path id="area" fill="url(#under-line)"/>
+                  <path id="limit" stroke="#ffffff75" stroke-dasharray="4 5" fill="none"/>
+                  <path id="curve" fill="none" stroke="#b9eebb" stroke-opacity=".45" stroke-width="2.2"/>
+                  <path id="measured" fill="none" stroke="#dfff68" stroke-width="2.6"/>
+                </svg>
+                <div class="point-grid"></div>
+                <div id="indicator"></div>
+              </div>
+              <div class="plot-axis" aria-hidden="true"><span id="x-min"></span><span id="x-name"></span><span id="x-max"></span></div>
+            </div>
+            <div class="experiment">
+              <div class="experiment-top"><span>Illustrative data</span>
+                <button type="button" id="reset-app" aria-label="Reset this example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>Reset</button>
+              </div>
+              <h3 id="case-question">Can we cool the outlet to 65°C?</h3>
+              <div class="setting">
+                <div class="setting-head"><label for="case-setting" id="setting-label">Coolant flow</label><span id="setting-value">4 L/min</span></div>
+                <input id="case-setting" type="range" min="0" max="8" step="1" value="2" aria-describedby="case-feedback">
+                <div class="ends" aria-hidden="true"><span id="left-end">2 L/min</span><span id="right-end">10 L/min</span></div>
+              </div>
+              <p id="case-feedback">The outlet is still too warm. Increase the flow to find the first setting that reaches the target.</p>
+              <div class="case-links"><a class="btn forest" data-contact id="case-contact" href="https://reset-ai.com/contact/">Discuss your project</a><a class="text-link" id="case-link" href="https://reset-ai.com/insights/thermal-design-and-cooling/">Read the example</a></div>
+              <span id="app-status" class="sr-only" role="status" aria-atomic="true"></span>
+            </div>
+          </div>
+        </div>
+        <noscript><style>.explorer{display:none}</style><p><a class="text-link" href="https://reset-ai.com/insights/">Explore SIA applications</a></p></noscript>
+        <aside class="security"><svg><use href="#lock"/></svg><p><strong>Runs on your infrastructure.</strong> Your team controls access to its data, models and results.</p><a href="https://reset-ai.com/contact/" data-contact class="text-link">Discuss deployment</a></aside>
+      </div>
+    </section>
+
+    <section id="sciencebench" class="section evidence">
+      <div class="frame example reveal">
+        <div class="case-copy">
+          <p class="eyebrow"><svg><use href="#spark"/></svg>ScienceBench &nbsp;/&nbsp; Worked example</p>
+          <h2>Will the process work at scale?</h2>
+          <p>Six lab runs informed a simulation of a 20 m³ fermenter. The model predicted an oxygen shortfall near the top, where a single probe at the base could miss it.</p>
+          <p><strong>Next step</strong> &nbsp;Check oxygen at several heights before scaling up.</p>
+          <a class="btn forest" href="https://reset-ai.com/sciencebench/">See the evidence</a>
+        </div>
+        <figure class="bench">
+          <div class="bench-header"><h3>Dissolved oxygen</h3><span>Model prediction</span></div>
+          <div class="graph">
+            <div class="zones" aria-label="Dissolved oxygen as a percentage of air saturation from top to base">
+              <div style="--value:3.7"><span>Top</span><i></i><b>3.7%</b></div>
+              <div style="--value:5.0"><span>Zone 5</span><i></i><b>5.0%</b></div>
+              <div style="--value:7.6"><span>Zone 4</span><i></i><b>7.6%</b></div>
+              <div style="--value:11.2"><span>Zone 3</span><i></i><b>11.2%</b></div>
+              <div style="--value:15.3"><span>Zone 2</span><i></i><b>15.3%</b></div>
+              <div style="--value:18.6"><span>Base</span><i></i><b>18.6%</b></div>
+            </div>
+            <div class="setpoint">30% target</div>
+          </div>
+          <figcaption>Percent of air saturation. The full-scale prediction still needs experimental validation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section labs" id="labs">
+      <div class="frame">
+        <p class="eyebrow"><svg><use href="#spark"/></svg>Interactive labs</p>
+        <div class="split-title"><h2>Try the physics yourself.</h2><a class="text-link" href="https://reset-ai.com/explore/">All labs and explainers</a></div>
+        <div class="lab-grid reveal">
+          <article><a class="plate" href="https://cfd.reset-ai.com/" aria-label="Launch heat transfer lab"><img loading="lazy" src="assets/exchanger.svg" alt=""></a><h3>Heat transfer</h3><p>Change the flow rate and see how it affects cooling.</p><div><a href="https://cfd.reset-ai.com/" class="text-link">Launch lab</a><a href="https://reset-ai.com/explore/cfd/">How it works</a></div></article>
+          <article><a class="plate" href="https://fermentation.reset-ai.com/" aria-label="Launch fermentation lab"><img loading="lazy" src="assets/fermenter.svg" alt=""></a><h3>Fermentation</h3><p>See where oxygen supply or cooling limits production.</p><div><a href="https://fermentation.reset-ai.com/" class="text-link">Launch lab</a><a href="https://reset-ai.com/explore/fermentation/">How it works</a></div></article>
+          <article><a class="plate" href="https://reset-ai.com/explore/pilot-plant/" aria-label="Open the pilot plant tour"><img loading="lazy" src="assets/pilot.svg" alt=""></a><h3>Pilot plant</h3><p>Take a narrated 3D tour of the equipment used in scale-up.</p><div><a href="https://reset-ai.com/explore/pilot-plant/" class="text-link">Start the tour</a></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section light reading">
+      <div class="frame papers">
+        <div><p class="eyebrow"><svg><use href="#spark"/></svg>Further reading</p><h2>Inside the science.</h2><a class="text-link" href="https://reset-ai.com/insights/">All insights</a></div>
+        <div class="articles">
+          <a href="https://reset-ai.com/insights/from-question-to-engineering-answer/"><small>How SIA works</small>From a sketch to an engineering answer</a>
+          <a href="https://reset-ai.com/insights/chemistry-and-experiment-design/"><small>Experiment design</small>Which experiment will tell you the most?</a>
+          <a href="https://reset-ai.com/insights/fermentation-and-scale-up/"><small>Scale-up</small>Why a bigger vessel changes the process</a>
+        </div>
+      </div>
+    </section>
+    <section class="closing" id="contact">
+      <canvas id="stream" aria-hidden="true"></canvas>
+      <div class="frame reveal">
+        <h2>What’s your next<br>engineering challenge?</h2>
+        <p>Share a non-confidential outline. We’ll discuss what SIA can model and what your team would need to test.</p>
+        <a href="https://reset-ai.com/contact/" class="btn primary" data-contact>Discuss your project</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame">
+      <div class="footer-main">
+        <a class="brand" href="#main"><img src="assets/reset.svg" width="163" height="45" alt="ResEt AI"></a>
+        <nav aria-label="Footer">
+          <a href="https://reset-ai.com/explore/">Explore</a>
+          <a href="https://reset-ai.com/sciencebench/">ScienceBench</a>
+          <a href="https://reset-ai.com/research/">Research</a>
+          <a href="https://reset-ai.com/insights/">Insights</a>
+          <a href="https://reset-ai.com/contact/">Contact</a>
+        </nav>
+        <a href="mailto:contact@reset-ai.com" class="text-link">contact@reset-ai.com</a>
+      </div>
+      <div class="legal"><span>© 2026 ResEt AI Solutions Pvt. Ltd.</span><span>Bengaluru, India</span><a href="https://reset-ai.com/terms/">Terms</a></div>
+    </div>
+  </footer>
+
+  <dialog id="lead" aria-labelledby="lead-title">
+    <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <div class="dialog-content">
+      <p class="eyebrow"><svg><use href="#spark"/></svg>Contact ResEt AI</p>
+      <h2 id="lead-title">Tell us about<br>your project.</h2>
+      <p>Share a non-confidential summary. We’ll discuss where SIA fits and what data you might need.</p>
+      <label for="question">What do you want to improve? <span>(optional)</span></label>
+      <textarea id="question" rows="3" maxlength="700" placeholder="For example, we want to improve cooling without slowing production."></textarea>
+      <a class="btn forest" href="mailto:contact@reset-ai.com?subject=Discuss%20a%20project%20with%20ResEt%20AI" id="email-team">Continue to email</a>
+      <small>Review and send in your email app.</small>
+      <div class="alternatives"><a href="mailto:contact@reset-ai.com">contact@reset-ai.com</a><a href="tel:+919926403230">+91 9926403230</a></div>
+    </div>
+  </dialog>
+  <dialog id="walk" aria-labelledby="walk-title">
+    <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <div class="walk-view">
+      <canvas id="story" aria-hidden="true"></canvas>
+      <div class="walk-steps" role="group" aria-label="Walkthrough sections">
+        <button aria-pressed="true">Question</button><button aria-pressed="false">Simulation</button><button aria-pressed="false">Decision</button>
+      </div>
+    </div>
+    <div class="dialog-content">
+      <p class="eyebrow"><svg><use href="#spark"/></svg>How SIA works</p>
+      <div aria-live="polite" class="walk-text"><h2 id="walk-title">Start with your goal.</h2><p>Can we cool a reactor without slowing production? Give SIA the temperature limit, flow rates and any measurements you have.</p></div>
+      <div class="walk-nav"><button id="advance" class="btn forest">Run the simulation</button><a href="https://reset-ai.com/contact/" data-contact class="text-link">Talk to our team</a></div>
+    </div>
+  </dialog>
+</body>
+</html>
