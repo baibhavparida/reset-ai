@@ -96,7 +96,11 @@
       title:'How long does 90% conversion take?',topic:'Reactor performance',path:'reaction-and-cooling',
       input:'Time in reactor',set:n=>5*(n+1)+' min',start:3,
       metric:'Conversion',unit:'%',data:[36,59,74,83,89,93,96,97,98],goal:90,
-      note:(n,y)=>Math.abs(90-y)+' points '+(y<90?'below':'above')+' target',
+      note:(n,y)=>{
+        const gap=Math.abs(90-y);
+        if(!gap) return 'Target reached';
+        return gap+(gap===1?' point ':' points ')+(y<90?'below':'above')+' target';
+      },
       explain:(n,y)=>y<90?'Conversion is below the goal. Try a longer time and see where the curve starts to flatten.':n===5?'This is the shortest tested time that clears 90%. The true threshold could lie between 25 and 30 minutes.':'Conversion improves slowly here. Compare with 30 minutes to see how little the extra time adds.'
     },{
       title:'When will the liquid reach the sensor?',topic:'Liquid flow',path:'free-surface-liquid-motion',
