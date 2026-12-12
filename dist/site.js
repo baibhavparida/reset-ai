@@ -14,6 +14,7 @@
     if(open)header.querySelector('nav a').focus({preventScroll:true});
   });
   header.addEventListener('click',e=>{if(e.target.closest('a'))expand(false)});
+  matchMedia('(max-width:980px)').addEventListener('change',()=>expand(false));
   document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))expand(false)});
   header.addEventListener('focusout',e=>{if(e.relatedTarget&&!header.contains(e.relatedTarget))expand(false)});
   document.addEventListener('keydown',e=>{
@@ -192,13 +193,25 @@
   }
   plot.addEventListener('pointerdown',e=>{
     if(e.button!==0||plotDrag!==null)return;
-    plotDrag=e.pointerId;
+    plotDrag={id:e.pointerId,x:e.clientX,y:e.clientY,active:e.pointerType!=='touch'};
     plot.setPointerCapture(e.pointerId);
+    if(plotDrag.active)scrub(e);
+  });
+  plot.addEventListener('pointermove',e=>{
+    if(e.pointerId!==plotDrag?.id)return;
+    if(!plotDrag.active){
+      // Keep a vertical page swipe from selecting a different data point.
+      const dx=Math.abs(e.clientX-plotDrag.x),dy=Math.abs(e.clientY-plotDrag.y);
+      if(Math.max(dx,dy)<7)return;
+      if(dy>=dx){plotDrag=null;return}
+      plotDrag.active=true;
+    }
     scrub(e);
   });
-  plot.addEventListener('pointermove',e=>{if(e.pointerId===plotDrag)scrub(e)});
   ['lostpointercapture','pointerup','pointercancel'].forEach(type=>plot.addEventListener(type,e=>{
-    if(e.pointerId===plotDrag)plotDrag=null;
+    if(e.pointerId!==plotDrag?.id)return;
+    if(type==='pointerup'&&!plotDrag.active)scrub(e);
+    plotDrag=null;
   }));
   choose(0,false);
 
