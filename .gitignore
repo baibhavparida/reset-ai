@@ -1,0 +1,6 @@
+.openai/
+.DS_Store
+.env
+.env.*
+.wrangler/
+node_modules/
